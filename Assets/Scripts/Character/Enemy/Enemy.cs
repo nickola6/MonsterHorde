@@ -6,11 +6,10 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [SerializeField] private TargetDetectionArea _targetDetectionArea;
-    [SerializeField] private MonoBehaviour _attackerComponent;
+    [SerializeField] private Attacker _attacker;
 
     private Health _health;
     private Follower _follower;
-    private IAttacker _attacker;
     private Player _player;
 
     public event Action<Enemy> Died;
@@ -22,10 +21,6 @@ public class Enemy : MonoBehaviour
     {
         _health = GetComponent<Health>();
         _follower = GetComponent<Follower>();
-        _attacker = _attackerComponent as IAttacker;
-
-        if (_attacker == null)
-            Debug.LogError("Assigned component must implement IAttacker.", this);
     }
 
     private void OnEnable()

@@ -23,17 +23,13 @@ public class DamageWeapon : Weapon
     {
         if (_isAiming)
         {
-            _spriteRenderer.transform.rotation = Quaternion.RotateTowards(
-                _spriteRenderer.transform.rotation,
-                _targetRotation,
-                _rotationSpeed * Time.deltaTime);
+            _spriteRenderer.transform.rotation = Quaternion.RotateTowards
+                (_spriteRenderer.transform.rotation, _targetRotation, _rotationSpeed * Time.deltaTime);
             return;
         }
 
-        _spriteRenderer.transform.localRotation = Quaternion.RotateTowards(
-            _spriteRenderer.transform.localRotation,
-            _initialLocalRotation,
-            _rotationSpeed * Time.deltaTime);
+        _spriteRenderer.transform.localRotation = Quaternion.RotateTowards
+            (_spriteRenderer.transform.localRotation, _initialLocalRotation, _rotationSpeed * Time.deltaTime);
     }
 
     public void Aim(Vector2 direction)
@@ -57,14 +53,9 @@ public class DamageWeapon : Weapon
             return;
 
         Vector2 normalizedDirection = direction.normalized;
-        Vector2 spawnPosition = (Vector2)_spriteRenderer.transform.position
-            + normalizedDirection * _projectileOffset;
+        Vector2 spawnPosition = (Vector2)_spriteRenderer.transform.position + normalizedDirection * _projectileOffset;
 
-        Projectile projectile = Instantiate(
-            _projectilePrefab,
-            spawnPosition,
-            Quaternion.identity);
-
+        Projectile projectile = Instantiate(_projectilePrefab, spawnPosition, Quaternion.identity);
         projectile.Initialize(normalizedDirection, _projectileSpeed, Damage);
     }
 }

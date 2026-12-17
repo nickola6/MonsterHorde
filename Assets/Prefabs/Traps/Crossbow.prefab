@@ -97,7 +97,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4938e118480022443974c3d80cf4fbbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _detectionArea: {fileID: 3560725495504680955}
+  _attackArea: {fileID: 0}
   _visuals: {fileID: 0}
   _cooldown: 15
 --- !u!114 &7158081207136670185
@@ -124,14 +124,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 1656741915060811199}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5868bb0f05cd6bf469ac7420ea1354e6, type: 3}
+  m_Script: {fileID: 11500000, guid: 3a5c7e9b1d2f4a6c8e0b2d4f6a8c0e2d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _shootingMode: 1
   _detectionArea: {fileID: 3560725495504680955}
   _lineOfSight: {fileID: 7158081207136670185}
   _weapon: {fileID: 185150670781438411}
   _attackInterval: 0.5
+  _attackLayers:
+    serializedVersion: 2
+    m_Bits: 128
 --- !u!114 &8303359425462396973
 MonoBehaviour:
   m_ObjectHideFlags: 0

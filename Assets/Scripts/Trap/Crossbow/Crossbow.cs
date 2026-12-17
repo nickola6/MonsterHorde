@@ -1,6 +1,6 @@
 using UnityEngine;
 
-[RequireComponent(typeof(RangedDamager))]
+[RequireComponent(typeof(ControlledRangedDamager))]
 public class Crossbow : Trap
 {
     private const int ShotsPerBurst = 20;

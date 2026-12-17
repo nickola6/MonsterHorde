@@ -9,9 +9,7 @@ public abstract class Damager : MonoBehaviour
     public void ApplyDamage(IDamageable target)
     {
         if (target == null || _damage <= 0f)
-        {
             return;
-        }
 
         target.TakeDamage(_damage);
     }

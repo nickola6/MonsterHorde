@@ -253,7 +253,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _targetDetectionArea: {fileID: 7430688857512940720}
-  _attackerComponent: {fileID: 3921540672420237481}
+  _attacker: {fileID: 3921540672420237481}
 --- !u!114 &8177104781881486185
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -282,8 +282,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _damage: 5
-  _detectionArea: {fileID: 7430688857512940720}
+  _hitsCount: 1
   _hitInterval: 1
+  _detectionArea: {fileID: 7430688857512940720}
 --- !u!1 &2864072045426618111
 GameObject:
   m_ObjectHideFlags: 0
@@ -531,7 +532,7 @@ GameObject:
   - component: {fileID: 1677103732757017511}
   - component: {fileID: 5453595293314311567}
   - component: {fileID: 7430688857512940720}
-  m_Layer: 12
+  m_Layer: 0
   m_Name: AttackArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}

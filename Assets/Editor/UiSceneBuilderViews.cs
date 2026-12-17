@@ -385,9 +385,12 @@ internal static class UiSceneBuilderViews
 
         GameObject timer = UiNode.CreatePlain("DayTimer", hud.transform);
         UiNode.SetAnchored(timer, new Vector2(Half, 1f), new Vector2(Half, 1f), new Vector2(Half, 1f), new Vector4(0f, -86f, 300f, 60f));
-        UiNode.CreateBackdrop(timer, UiNode.BackdropInset);
-        UiNode.CreateIcon(timer, "Icon", Sprite("Timer.png"), 48f, new Vector2(0f, 0.5f), new Vector2(10f, 0f));
-        bars.TimerValue = UiNode.CreateLabel(timer, "Value", "--:--", ValueFontSize, new Vector2(200f, 56f), new Vector2(90f, 0f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f)).GetComponent<TMP_Text>();
+        bars.TimerRoot = timer;
+        GameObject timerContent = UiNode.CreatePlain("Content", timer.transform);
+        UiNode.Stretch(timerContent);
+        UiNode.CreateBackdrop(timerContent, UiNode.BackdropInset);
+        UiNode.CreateIcon(timerContent, "Icon", Sprite("Timer.png"), 48f, new Vector2(0f, 0.5f), new Vector2(10f, 0f));
+        bars.TimerValue = UiNode.CreateLabel(timerContent, "Value", "--:--", ValueFontSize, new Vector2(200f, 56f), new Vector2(90f, 0f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f)).GetComponent<TMP_Text>();
 
         GameObject resources = UiNode.CreatePlain("Resources", hud.transform);
         UiNode.SetAnchored(resources, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector4(-EdgeOffset, -EdgeOffset, 420f, 64f));
@@ -409,8 +412,15 @@ internal static class UiSceneBuilderViews
         UiNode.SetField(view, "_waveCurrent", bars.WaveCurrent);
         UiNode.SetField(view, "_waveMax", bars.WaveMax);
         UiNode.SetField(view, "_timerValue", bars.TimerValue);
+        UiNode.SetField(view, "_timerRoot", bars.TimerRoot);
         UiNode.SetField(view, "_woodValue", bars.Wood);
         UiNode.SetField(view, "_coinValue", bars.Coin);
+
+        DayNightCycle cycle = UnityEngine.Object.FindObjectOfType<DayNightCycle>();
+
+        if (cycle != null)
+            UiNode.SetField(view, "_dayNightCycle", cycle);
+
         return bars;
     }
 
@@ -557,6 +567,7 @@ internal static class UiSceneBuilderViews
         public TMP_Text WaveCurrent;
         public TMP_Text WaveMax;
         public TMP_Text TimerValue;
+        public GameObject TimerRoot;
         public TMP_Text Wood;
         public TMP_Text Coin;
     }

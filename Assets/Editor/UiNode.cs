@@ -180,7 +180,7 @@ internal static class UiNode
         Stretch(target, 0f, 0f);
     }
 
-    public static void SetField(Object component, string fieldName, Object value)
+    public static void SetField<TValue>(Object component, string fieldName, TValue value)
     {
         FieldInfo field = component.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
 
@@ -188,16 +188,6 @@ internal static class UiNode
             throw new System.InvalidOperationException("UiNode: у " + component.GetType().Name + " нет поля " + fieldName);
 
         field.SetValue(component, value);
-    }
-
-    public static void SetField(Object component, string fieldName, Object[] values)
-    {
-        FieldInfo field = component.GetType().GetField(fieldName, BindingFlags.Instance | BindingFlags.NonPublic);
-
-        if (field == null)
-            throw new System.InvalidOperationException("UiNode: у " + component.GetType().Name + " нет поля " + fieldName);
-
-        field.SetValue(component, values);
     }
 
     public static T EnsureComponent<T>(GameObject target) where T : Component

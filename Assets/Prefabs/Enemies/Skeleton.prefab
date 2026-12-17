@@ -929,7 +929,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _targetDetectionArea: {fileID: 4392093338010165107}
-  _attackerComponent: {fileID: 1735577587049436114}
+  _attacker: {fileID: 1735577587049436114}
 --- !u!114 &3171534301812362816
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -954,14 +954,16 @@ MonoBehaviour:
   m_GameObject: {fileID: 5951957724835713116}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5868bb0f05cd6bf469ac7420ea1354e6, type: 3}
+  m_Script: {fileID: 11500000, guid: 1d80f2f4156c4468bee45ab1ee63b138, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _shootingMode: 0
   _detectionArea: {fileID: 4392093338010165107}
   _lineOfSight: {fileID: 2917235448986093338}
   _weapon: {fileID: 7377210971452290280}
   _attackInterval: 0.5
+  _attackLayers:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &2917235448986093338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -988,7 +990,7 @@ GameObject:
   - component: {fileID: 2720584947670813088}
   - component: {fileID: 2100854835429675123}
   - component: {fileID: 4392093338010165107}
-  m_Layer: 12
+  m_Layer: 0
   m_Name: AttackArea
   m_TagString: Untagged
   m_Icon: {fileID: 0}

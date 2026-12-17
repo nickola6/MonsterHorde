@@ -1,45 +1,69 @@
-using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(IntervalDamager))]
+[RequireComponent(typeof(Collider2D))]
 public class Spikes : Trap
 {
-    private const float AttackDuration = 7f;
-
-    private IntervalDamager _intervalDamager;
-    private Coroutine _attackCoroutine;
+    private IntervalDamager _damager;
 
     private void Awake()
     {
-        _intervalDamager = GetComponent<IntervalDamager>();
+        _damager = GetComponent<IntervalDamager>();
+        _damager.AttackCompleted += OnAttackCompleted;
+    }
+
+    private void OnDestroy()
+    {
+        _damager.AttackCompleted -= OnAttackCompleted;
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (AttackArea != null)
+        {
+            return;
+        }
+
+        if (other.TryGetComponent<IDamageable>(out _) == false)
+        {
+            return;
+        }
+
+        BeginActivation();
+    }
+
+    private void OnTriggerStay2D(Collider2D other)
+    {
+        if (AttackArea != null)
+        {
+            return;
+        }
+
+        if (IsBusy)
+        {
+            return;
+        }
+
+        if (other.TryGetComponent<IDamageable>(out _) == false)
+        {
+            return;
+        }
+
+        BeginActivation();
     }
 
     protected override void OnActivate()
     {
-        _attackCoroutine = StartCoroutine(AttackRoutine(AttackDuration));
+        _damager.StartAttack();
     }
 
     protected override void OnTrapDisabled()
     {
-        if (_attackCoroutine != null)
-        {
-            StopCoroutine(_attackCoroutine);
-        }
-
-        _attackCoroutine = null;
-        _intervalDamager.StopAttack();
+        _damager.StopAttack();
     }
 
-    private IEnumerator AttackRoutine(float attackDuration)
+    private void OnAttackCompleted()
     {
-        WaitForSeconds attackWait = new WaitForSeconds(attackDuration);
-        _intervalDamager.StartAttack();
-
-        yield return attackWait;
-
-        _intervalDamager.StopAttack();
-        _attackCoroutine = null;
-
         CompleteActivation();
     }
 }

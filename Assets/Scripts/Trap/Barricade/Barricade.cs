@@ -2,7 +2,7 @@ using UnityEngine;
 
 [RequireComponent(typeof(Health))]
 [RequireComponent(typeof(Collider2D))]
-public class Barricade : MonoBehaviour
+public class Barricade : Trap
 {
     private Health _health;
 
@@ -21,8 +21,13 @@ public class Barricade : MonoBehaviour
         _health.Died -= OnDied;
     }
 
+    protected override void OnActivate()
+    {
+    }
+
     private void OnDied()
     {
         Destroy(gameObject);
+        NotifyDied();
     }
 }

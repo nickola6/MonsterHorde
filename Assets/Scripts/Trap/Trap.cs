@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public abstract class Trap : MonoBehaviour
@@ -9,38 +10,43 @@ public abstract class Trap : MonoBehaviour
     private float _cooldownRemaining;
     private bool _isBusy;
 
+    public event Action<Trap> Died;
+
     protected bool IsBusy => _isBusy;
+    protected TargetDetectionArea AttackArea => _attackArea;
+
+    protected void NotifyDied()
+    {
+        Died?.Invoke(this);
+    }
 
     private void OnEnable()
     {
+        if (_attackArea == null) return;
         _attackArea.TargetEntered += OnTargetEntered;
         _attackArea.TargetExited += OnTargetExited;
-
-        if (_attackArea.HasTargets)
-            TryActivate();
+        if (_attackArea.HasTargets) TryActivate();
     }
 
     private void Update()
     {
-        if (_cooldownRemaining <= 0f)
-            return;
-
+        if (_cooldownRemaining <= 0f) return;
         _cooldownRemaining = Mathf.Max(0f, _cooldownRemaining - Time.deltaTime);
-        _visuals.SetReloadProgress(1f - _cooldownRemaining / _cooldown);
-
-        if (_cooldownRemaining <= Mathf.Epsilon)
-            Reload();
+        if (_visuals != null) _visuals.SetReloadProgress(1f - _cooldownRemaining / _cooldown);
+        if (_cooldownRemaining <= Mathf.Epsilon) Reload();
     }
 
     private void OnDisable()
     {
-        _attackArea.TargetEntered -= OnTargetEntered;
-        _attackArea.TargetExited -= OnTargetExited;
+        if (_attackArea != null)
+        {
+            _attackArea.TargetEntered -= OnTargetEntered;
+            _attackArea.TargetExited -= OnTargetExited;
+        }
 
         _cooldownRemaining = 0f;
         _isBusy = false;
-        _visuals.SetReloadProgress(0f);
-
+        if (_visuals != null) _visuals.SetReloadProgress(0f);
         OnTrapDisabled();
     }
 
@@ -55,14 +61,16 @@ public abstract class Trap : MonoBehaviour
 
     protected void CompleteActivation()
     {
-        if (_isBusy == false)
-            return;
-
-        if (_cooldownRemaining > 0f)
-            return;
-
+        if (_isBusy == false || _cooldownRemaining > 0f) return;
         _cooldownRemaining = _cooldown;
-        _visuals.SetReloadProgress(0f);
+        if (_visuals != null) _visuals.SetReloadProgress(0f);
+    }
+
+    protected void BeginActivation()
+    {
+        if (_isBusy || _cooldownRemaining > 0f) return;
+        _isBusy = true;
+        OnActivate();
     }
 
     private void OnTargetEntered(Collider2D target)
@@ -72,20 +80,14 @@ public abstract class Trap : MonoBehaviour
 
     private void OnTargetExited(Collider2D target)
     {
-        if (_attackArea.HasTargets)
-            return;
-
-        OnTargetsEmpty();
+        if (_attackArea.HasTargets == false) OnTargetsEmpty();
     }
 
     private void TryActivate()
     {
-        if (_isBusy)
-            return;
-
-        if (_attackArea.HasTargets == false)
-            return;
-
+        if (_isBusy || _cooldownRemaining > 0f) return;
+        if (_attackArea == null) return;
+        if (_attackArea.HasTargets == false) return;
         _isBusy = true;
         OnActivate();
     }
@@ -93,8 +95,6 @@ public abstract class Trap : MonoBehaviour
     private void Reload()
     {
         _isBusy = false;
-
-        if (_attackArea.HasTargets)
-            TryActivate();
+        if (_attackArea != null && _attackArea.HasTargets) TryActivate();
     }
 }

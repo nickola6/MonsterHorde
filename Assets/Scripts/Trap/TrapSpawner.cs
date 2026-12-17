@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class TrapSpawner : MonoBehaviour
 {
-    public void Spawn(Trap prefab, Transform spawnPoint)
+    public Trap Spawn(Trap prefab, Transform spawnPoint)
     {
         Trap instance = Instantiate(
             prefab,
@@ -10,5 +10,7 @@ public class TrapSpawner : MonoBehaviour
             spawnPoint.rotation);
 
         instance.Activate();
+
+        return instance;
     }
 }

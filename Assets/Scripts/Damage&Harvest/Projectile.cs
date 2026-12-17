@@ -3,6 +3,8 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class Projectile : Damager
 {
+    [SerializeField] private LayerMask _hitLayers;
+
     private Rigidbody2D _rigidbody;
     private bool _hasHit;
 
@@ -14,6 +16,11 @@ public class Projectile : Damager
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (_hasHit)
+        {
+            return;
+        }
+
+        if ((_hitLayers.value & (1 << other.gameObject.layer)) == 0)
         {
             return;
         }

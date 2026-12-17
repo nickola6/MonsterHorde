@@ -161,4 +161,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4f6549980b79c54e92ba139f2ff46f6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 39
+  _damage: 10
+  _hitLayers:
+    serializedVersion: 2
+    m_Bits: 128

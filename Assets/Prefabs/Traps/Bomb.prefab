@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 4553051667984688264}
   - component: {fileID: 4119725812508346629}
   - component: {fileID: 2627706749223999999}
-  - component: {fileID: 6878759670919509724}
   - component: {fileID: 3346135100857728008}
   m_Layer: 8
   m_Name: Bomb
@@ -136,7 +135,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac69f87188503274889cfb706867abea, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _detectionArea: {fileID: 6878759670919509724}
+  _attackArea: {fileID: 0}
   _visuals: {fileID: 0}
   _cooldown: 15
 --- !u!114 &2627706749223999999
@@ -154,21 +153,6 @@ MonoBehaviour:
   _duration: 0.5
   _rotation: 360
   _initialScale: 0.1
---- !u!114 &6878759670919509724
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4589095842728463683}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 03c2308a0b0a0c2419fd6727994474c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _targetLayers:
-    serializedVersion: 2
-    m_Bits: 128
 --- !u!114 &3346135100857728008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181,6 +165,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0e0866dad5be41a44ac2b92f0d5b16d9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: 5
-  _detectionArea: {fileID: 6878759670919509724}
-  _delay: 1
+  _damage: 50
+  _hitsCount: 1
+  _hitInterval: 1
+  _detectionArea: {fileID: 0}

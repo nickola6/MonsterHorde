@@ -1,32 +1,45 @@
 using UnityEngine;
 
 [RequireComponent(typeof(DelayedAreaDamager))]
+[RequireComponent(typeof(Collider2D))]
 public class Bomb : Trap
 {
-    private const float BaseDamageMultiplier = 3f;
-
-    private DelayedAreaDamager _delayedAreaDamager;
+    private DelayedAreaDamager _damager;
 
     private void Awake()
     {
-        _delayedAreaDamager = GetComponent<DelayedAreaDamager>();
-        _delayedAreaDamager.AttackCompleted += OnAttackCompleted;
-        _delayedAreaDamager.SetDamage(_delayedAreaDamager.Damage * BaseDamageMultiplier);
+        _damager = GetComponent<DelayedAreaDamager>();
+        _damager.AttackCompleted += OnAttackCompleted;
     }
 
     private void OnDestroy()
     {
-        _delayedAreaDamager.AttackCompleted -= OnAttackCompleted;
+        _damager.AttackCompleted -= OnAttackCompleted;
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (AttackArea != null)
+        {
+            return;
+        }
+
+        if (other.TryGetComponent<IDamageable>(out _) == false)
+        {
+            return;
+        }
+
+        BeginActivation();
     }
 
     protected override void OnActivate()
     {
-        _delayedAreaDamager.StartAttack();
+        _damager.StartAttack();
     }
 
     protected override void OnTrapDisabled()
     {
-        _delayedAreaDamager.StopAttack();
+        _damager.StopAttack();
     }
 
     private void OnAttackCompleted()

@@ -2,85 +2,70 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public class RangedDamager : MonoBehaviour, IAttacker
+public abstract class RangedDamager : Attacker
 {
-    private enum ShootingMode
-    {
-        Automatic,
-        Controlled
-    }
-
-    [SerializeField] private ShootingMode _shootingMode;
     [SerializeField] private TargetDetectionArea _detectionArea;
     [SerializeField] private LineOfSight _lineOfSight;
     [SerializeField] private DamageWeapon _weapon;
     [SerializeField] private float _attackInterval = 0.5f;
+    [SerializeField] private LayerMask _attackLayers;
 
     private Coroutine _attackCoroutine;
-    private bool _isShooting;
+    private bool _isShoot;
 
     public event Action ShotFired;
     public event Action Stopped;
 
-    private void OnEnable()
-    {
-        if (_shootingMode == ShootingMode.Controlled)
-        {
-            return;
-        }
+    public bool IsShoot => _isShoot;
 
+    protected TargetDetectionArea DetectionArea => _detectionArea;
+
+    protected virtual void OnEnable()
+    {
         _detectionArea.TargetEntered += OnTargetEntered;
         _detectionArea.TargetExited += OnTargetExited;
-
-        if (_detectionArea.HasTargets)
-        {
-            StartAttack();
-        }
     }
 
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         _detectionArea.TargetEntered -= OnTargetEntered;
         _detectionArea.TargetExited -= OnTargetExited;
         StopAttack();
     }
 
-    public void StartAttack()
+    public override void StartAttack()
     {
-        if (_isShooting)
-        {
+        if (_isShoot)
             return;
-        }
 
-        _isShooting = true;
+        _isShoot = true;
         _attackCoroutine = StartCoroutine(AttackRoutine());
     }
 
-    public void StopAttack()
+    public override void StopAttack()
     {
-        _isShooting = false;
+        if (_isShoot == false)
+            return;
+
+        _isShoot = false;
 
         if (_attackCoroutine != null)
-        {
             StopCoroutine(_attackCoroutine);
-        }
 
         _attackCoroutine = null;
         _weapon.ResetAim();
         Stopped?.Invoke();
     }
 
-    private void OnTargetEntered(Collider2D target)
+    protected virtual void OnTargetEntered(Collider2D target)
     {
         StartAttack();
     }
 
-    private void OnTargetExited(Collider2D target)
+    protected virtual void OnTargetExited(Collider2D target)
     {
         if (_detectionArea.HasTargets)
-        {
             return;
-        }
 
         StopAttack();
     }
@@ -89,7 +74,7 @@ public class RangedDamager : MonoBehaviour, IAttacker
     {
         WaitForSeconds wait = new WaitForSeconds(_attackInterval);
 
-        while (_isShooting)
+        while (_isShoot)
         {
             TryAttack();
             yield return wait;
@@ -106,8 +91,7 @@ public class RangedDamager : MonoBehaviour, IAttacker
             return;
         }
 
-        Vector2 direction = (Vector2)target.bounds.center
-            - (Vector2)_weapon.transform.position;
+        Vector2 direction = (Vector2)target.bounds.center - (Vector2)_weapon.transform.position;
 
         if (direction.sqrMagnitude <= Mathf.Epsilon)
         {
@@ -127,24 +111,19 @@ public class RangedDamager : MonoBehaviour, IAttacker
 
         foreach (Collider2D target in _detectionArea.Targets)
         {
-            if (target == null || target.isTrigger)
-            {
+            if (target == null)
                 continue;
-            }
+
+            if ((_attackLayers.value & (1 << target.gameObject.layer)) == 0)
+                continue;
 
             if (_lineOfSight.CanSee(target) == false)
-            {
                 continue;
-            }
 
-            float distance = (
-                (Vector2)target.bounds.center - (Vector2)_weapon.transform.position
-            ).sqrMagnitude;
+            float distance = ((Vector2)target.bounds.center - (Vector2)_weapon.transform.position).sqrMagnitude;
 
             if (distance >= closestDistance)
-            {
                 continue;
-            }
 
             closestDistance = distance;
             closestTarget = target;

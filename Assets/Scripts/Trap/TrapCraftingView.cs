@@ -26,4 +26,10 @@ public class TrapCraftingView : MonoBehaviour
     {
         gameObject.SetActive(false);
     }
+
+    public void ShowVisuals()
+    {
+        gameObject.SetActive(true);
+        HideProgress();
+    }
 }
